@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10101b">
+<title>GOTCHA! — Prank Creator</title>
+<style>
+:root{--bg:#0c0c15;--panel:#171725;--line:#303047;--muted:#aaaabd;--pink:#ff4d8d;--purple:#8b6cff;--white:#f8f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#39204e,transparent 45%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:740px;margin:auto;padding:20px 15px 45px}.brand{font-size:21px;font-weight:900;display:flex;align-items:center;gap:9px}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--purple))}.hint,.muted{color:var(--muted)}.hero{text-align:center;padding:30px 8px 22px}.eyebrow{color:#ff9bc0;letter-spacing:2px;font-size:11px;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(36px,9vw,55px);line-height:1.03;margin:10px 0}.gradient{background:linear-gradient(90deg,#ff7cab,#a994ff);color:transparent;background-clip:text}.card{background:rgba(23,23,37,.96);border:1px solid var(--line);border-radius:21px;padding:19px;margin:14px 0;box-shadow:0 16px 44px #0003}.tabs{display:flex;gap:8px}.tab{flex:1;padding:12px;border-radius:12px;border:1px solid #39394f;background:#11111d;color:var(--muted);font-weight:800}.tab.active{background:#45264f;color:white;border-color:#8051a2}label{display:block;font-weight:750;margin:14px 0 7px}input[type=text]{width:100%;padding:14px;border:1px solid #41415a;border-radius:12px;background:#10101b;color:white;font:inherit;outline:none}input:focus{border-color:#a994ff}.upload{display:block;text-align:center;padding:22px 12px;border:2px dashed #75619b;border-radius:15px;background:#11111d;cursor:pointer}.upload input{display:none}.preview{display:none;width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:12px;background:#080810}.btn{width:100%;padding:15px;border:0;border-radius:13px;margin-top:16px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-size:16px;font-weight:850;cursor:pointer}.btn:disabled{opacity:.55}.secondary{background:#292940;border:1px solid #494965}.notice{font-size:13px;background:#252139;color:#ddd4ff;padding:12px;border-radius:12px;margin-top:14px}.status{color:#ffc4d8;white-space:pre-wrap;margin-top:12px;font-size:14px}.hidden{display:none!important}.result{background:#10101b;border:1px solid #34344a;padding:13px;border-radius:13px;margin-top:15px}.linkrow{display:flex;gap:8px;margin-top:10px}.linkrow input{min-width:0}.linkrow button{width:auto;white-space:nowrap;margin:0;padding:0 16px}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#28283b}.itemmain{flex:1;min-width:0}.itemmain b{display:block;overflow-wrap:anywhere}.itemmain small{color:var(--muted)}.mini{background:#292940;color:white;border:1px solid #494965;border-radius:9px;padding:8px 10px;font-weight:700}.reveal{text-align:center;padding:30px 12px}.reveal img{width:100%;max-height:65vh;object-fit:contain;border-radius:15px;margin-top:15px;background:#05050a}.footer{text-align:center;color:#77778e;font-size:12px;padding:20px 8px}a{color:#d6caff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo">😈</span> GOTCHA! <span class="hint">PRANK CREATOR</span></div>
+  <main id="creator">
+    <header class="hero"><div class="eyebrow">A little surprise for your friends</div><h1>Make a <span class="gradient">prank link.</span></h1><p class="muted">Choose a photo from your phone, create a unique link, and share it with your friend.</p></header>
+    <div class="tabs"><button class="tab active" id="createTab">Create prank</button><button class="tab" id="manageTab">My pranks</button></div>
+    <section class="card" id="createPanel">
+      <h2 style="margin:0">Create your surprise</h2><p class="hint">Select a photo from your mobile gallery.</p>
+      <label for="caption">Prank title (optional)</label><input id="caption" type="text" maxlength="60" placeholder="Wait… who's this?">
+      <label>Choose prank photo</label><label class="upload" for="photo"><span style="font-size:30px">📸</span><br><b>Tap to choose a photo</b><br><span class="hint">JPG, PNG or WebP · maximum 5 MB</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="preview" class="preview" alt="Selected photo preview">
+      <div class="notice">Privacy: anyone who receives or obtains the prank link can view its photo. Only upload images you have permission to share. Avoid private, intimate, sensitive or humiliating images.</div>
+      <button class="btn" id="createBtn">Create my prank link</button><div class="status" id="createStatus" role="status"></div>
+      <div class="result hidden" id="shareResult"><b>🎉 Your prank link is ready!</b><div class="linkrow"><input id="shareUrl" readonly><button class="btn" id="copyBtn">Copy</button></div><button class="btn secondary" id="shareBtn">Share link</button></div>
+    </section>
+    <section class="card hidden" id="managePanel"><h2 style="margin:0">My prank links</h2><p class="hint">Pranks created in this browser are listed here.</p><div id="myList">Loading…</div><button class="btn secondary" id="refreshBtn">Refresh list</button></section>
+    <div class="footer">Made for harmless laughs. Be kind and respect privacy.</div>
+  </main>
+  <main id="viewer" class="hidden"><section class="card reveal"><div id="emoji" style="font-size:55px">🤔</div><div class="eyebrow">You've got a surprise</div><h1 id="teaseTitle">Wait… who's this?</h1><p id="teaseText" class="muted">Tap below to reveal the photo.</p><button class="btn" id="revealBtn">Tap to reveal 👀</button><div id="revealed" class="hidden"><h1 class="gradient">GOTCHA! 😂</h1><p id="revealCaption">You have been pranked!</p><img id="friendPhoto" alt="Surprise photo"></div></section><div class="footer">GOTCHA! · Keep it fun and respectful.</div></main>
+</div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+// Paste your Supabase Project URL and anon/publishable key here.
+// Never put a service_role key in browser code.
+const SUPABASE_URL = "https://kjdtagtbnwwxnlfetmog.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_BjVbbtPKZoDc9ayQOWcd6w_yQDx68Rn";
+const BUCKET = "prank-photos";
+const EXPIRY_MS = 24 * 60 * 60 * 1000; // 1 day
+
+const $ = id => document.getElementById(id);
+const prankId = new URLSearchParams(location.search).get("p");
+let supabase, currentUser, selectedFile;
+
+function isConfigured() {
+  return SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+    SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+}
+async function init() {
+  if (!isConfigured()) throw new Error("Supabase is not configured. Follow SETUP.txt and add your Project URL and anon/publishable key.");
+  if (!supabase) supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session?.user) { currentUser = session.user; return; }
+  const { data, error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+  currentUser = data.user;
+}
+function setStatus(msg) { $("createStatus").textContent = msg; }
+function shareURL(id) { return `${location.origin}${location.pathname}?p=${encodeURIComponent(id)}`; }
+
+$("photo").addEventListener("change", e => {
+  selectedFile = e.target.files?.[0] || null;
+  $("preview").style.display = selectedFile ? "block" : "none";
+  if (selectedFile) $("preview").src = URL.createObjectURL(selectedFile);
+});
+$("createTab").onclick = () => {
+  $("createPanel").classList.remove("hidden"); $("managePanel").classList.add("hidden");
+  $("createTab").classList.add("active"); $("manageTab").classList.remove("active");
+};
+$("manageTab").onclick = () => {
+  $("createPanel").classList.add("hidden"); $("managePanel").classList.remove("hidden");
+  $("manageTab").classList.add("active"); $("createTab").classList.remove("active"); loadMine();
+};
+$("refreshBtn").onclick = loadMine;
+
+$("createBtn").onclick = async () => {
+  const button = $("createBtn"); button.disabled = true;
+  $("shareResult").classList.add("hidden");
+  try {
+    if (!selectedFile) throw new Error("Please choose a photo first.");
+    if (!["image/jpeg","image/png","image/webp"].includes(selectedFile.type)) throw new Error("Choose a JPG, PNG or WebP image.");
+    if (selectedFile.size > 5 * 1024 * 1024) throw new Error("Photo must be 5 MB or smaller.");
+    setStatus("Connecting and uploading your photo…");
+    await init();
+    const id = crypto.randomUUID();
+    const ext = selectedFile.type === "image/png" ? "png" : selectedFile.type === "image/webp" ? "webp" : "jpg";
+    const path = `${currentUser.id}/${id}/photo.${ext}`;
+    const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedFile, { contentType:selectedFile.type, upsert:false });
+    if (uploadError) throw uploadError;
+    const { data: publicData } = supabase.storage.from(BUCKET).getPublicUrl(path);
+    const expiresAt = new Date(Date.now() + EXPIRY_MS).toISOString();
+    const { error: insertError } = await supabase.from("pranks").insert({
+      id, owner_id: currentUser.id, caption: $("caption").value.trim().slice(0,60),
+      image_path: path, image_url: publicData.publicUrl, expires_at: expiresAt
+    });
+    if (insertError) {
+      await supabase.storage.from(BUCKET).remove([path]);
+      throw insertError;
+    }
+    const url = shareURL(id);
+    $("shareUrl").value = url; $("shareResult").classList.remove("hidden");
+    setStatus("Success! This prank link expires after 1 day.");
+    $("copyBtn").onclick = async () => {
+      await navigator.clipboard.writeText(url); $("copyBtn").textContent = "Copied!";
+      setTimeout(() => $("copyBtn").textContent = "Copy", 1500);
+    };
+    $("shareBtn").onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({title:"You've got a surprise!", text:"Open this surprise 😈", url}); } catch {}
+      } else {
+        await navigator.clipboard.writeText(url); setStatus("Link copied to clipboard.");
+      }
+    };
+  } catch (e) { setStatus(e.message || "Upload failed. Please try again."); }
+  finally { button.disabled = false; }
+};
+
+async function loadMine() {
+  const box = $("myList"); box.textContent = "Loading your pranks…";
+  try {
+    await init();
+    const { data, error } = await supabase.from("pranks").select("id,caption,image_path,image_url,expires_at,created_at").eq("owner_id", currentUser.id).order("created_at", {ascending:false});
+    if (error) throw error;
+    box.innerHTML = "";
+    if (!data?.length) { box.textContent = "No pranks created in this browser yet."; return; }
+    for (const item of data) {
+      const row = document.createElement("div"); row.className = "item";
+      const img = document.createElement("img"); img.className = "thumb"; img.src = item.image_url; img.alt = "Prank photo";
+      const main = document.createElement("div"); main.className = "itemmain";
+      const title = document.createElement("b"); title.textContent = item.caption || "Untitled prank";
+      const small = document.createElement("small");
+      const expired = new Date(item.expires_at).getTime() <= Date.now();
+      small.textContent = expired ? "Expired" : `Expires ${new Date(item.expires_at).toLocaleString()}`;
+      main.append(title, small);
+      const copy = document.createElement("button"); copy.className = "mini"; copy.textContent = "Copy";
+      const del = document.createElement("button"); del.className = "mini"; del.textContent = "Delete";
+      const url = shareURL(item.id);
+      copy.onclick = async () => { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; setTimeout(()=>copy.textContent="Copy",1200); };
+      del.onclick = async () => {
+        if (!confirm("Delete this prank link and its uploaded photo?")) return;
+        try {
+          const { error: rowError } = await supabase.from("pranks").delete().eq("id", item.id);
+          if (rowError) throw rowError;
+          const { error: fileError } = await supabase.storage.from(BUCKET).remove([item.image_path]);
+          if (fileError) throw fileError;
+          row.remove();
+        } catch (e) { alert("Could not fully delete: " + e.message); }
+      };
+      row.append(img, main, copy, del); box.append(row);
+    }
+  } catch (e) { box.textContent = e.message; }
+}
+
+async function showPrank() {
+  $("creator").classList.add("hidden"); $("viewer").classList.remove("hidden");
+  try {
+    await init();
+    const { data, error } = await supabase.rpc("get_prank_by_id", { prank_id: prankId });
+    if (error) throw error;
+    if (!data || !data.length) throw new Error("This prank link does not exist or has expired.");
+    const item = data[0];
+    if (new Date(item.expires_at).getTime() <= Date.now()) throw new Error("This prank link has expired.");
+    $("teaseTitle").textContent = item.caption || "Wait… who's this?";
+    $("revealCaption").textContent = item.caption || "You have been pranked!";
+    $("revealBtn").onclick = () => {
+      $("revealBtn").classList.add("hidden"); $("emoji").classList.add("hidden");
+      $("teaseText").classList.add("hidden"); $("revealed").classList.remove("hidden");
+      $("friendPhoto").src = item.image_url;
+    };
+  } catch (e) {
+    $("teaseTitle").textContent = "Oops!"; $("teaseText").textContent = e.message;
+    $("revealBtn").classList.add("hidden");
+  }
+}
+if (prankId) showPrank();
+</script>
+</body></html>
